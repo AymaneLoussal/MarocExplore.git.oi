@@ -1,0 +1,305 @@
+{
+	"info": {
+		"name": "MarocExplore API",
+		"description": "Complete Morocco Travel REST API - Base URL: http://localhost:8000/api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api",
+			"type": "string"
+		},
+		{
+			"key": "auth_token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "01 - Authentication",
+			"item": [
+				{
+					"name": "Register New User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "register"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login & Save Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Has token\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.token).to.be.a('string');",
+									"    pm.collectionVariables.set(\"auth_token\", jsonData.data.token);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Profile (Me)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "me"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "02 - Itineraries",
+			"item": [
+				{
+					"name": "List All + Search/Filter",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/itineraries?category=plage&duration=3&keyword=atlas&per_page=10",
+							"host": ["{{base_url}}"],
+							"path": ["itineraries"],
+							"query": [
+								{"key": "category", "value": "plage"},
+								{"key": "duration", "value": "3"},
+								{"key": "keyword", "value": "atlas"},
+								{"key": "per_page", "value": "10"}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Itinerary",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"7 Days Morocco Adventure\",\n    \"category\": \"mountain\",\n    \"duration\": 7,\n    \"image\": \"https://picsum.photos/400/300\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/itineraries",
+							"host": ["{{base_url}}"],
+							"path": ["itineraries"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Itinerary",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/itineraries/1",
+							"host": ["{{base_url}}"],
+							"path": ["itineraries", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "03 - Destinations",
+			"item": [
+				{
+					"name": "List Destinations (Public)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/itineraries/1/destinations",
+							"host": ["{{base_url}}"],
+							"path": ["itineraries", "1", "destinations"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Destination",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Marrakech\",\n    \"lodging\": \"Riad Dar Bounouar\",\n    \"places_to_visit\": \"Jemaa el-Fna, Saadian Tombs\",\n    \"activities\": \"Shopping, camel ride\",\n    \"foods_to_try\": \"Tagine, mint tea\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/itineraries/1/destinations",
+							"host": ["{{base_url}}"],
+							"path": ["itineraries", "1", "destinations"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "04 - Favorites",
+			"item": [
+				{
+					"name": "Add to Favorites",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/favorites/1",
+							"host": ["{{base_url}}"],
+							"path": ["favorites", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove from Favorites",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/favorites/1",
+							"host": ["{{base_url}}"],
+							"path": ["favorites", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List My Favorites",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/favorites",
+							"host": ["{{base_url}}"],
+							"path": ["favorites"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
+

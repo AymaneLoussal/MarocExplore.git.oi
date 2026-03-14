@@ -1,0 +1,12 @@
+{
+    "require": {
+        "darkaonline/l5-swagger": "^10.1",
+        "laravel/sanctum": "^4.3",
+        "swagger-api/swagger-ui": "^5.32"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}

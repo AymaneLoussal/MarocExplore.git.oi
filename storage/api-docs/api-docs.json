@@ -1,0 +1,48 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "MarocExplore API",
+        "version": "1.0.0",
+        "description": "Morocco Travel REST API"
+    },
+    "servers": [{"url": "http://localhost:8000"}],
+    "paths": {
+        "/api/auth/register": {
+            "post": {
+                "tags": ["Authentication"],
+                "summary": "Register new user",
+                "requestBody": {"content": {"application/json": {"schema": {"type": "object"}}}},
+                "responses": {"201": {"description": "Created"}}
+            }
+        },
+        "/api/auth/login": {
+            "post": {
+                "tags": ["Authentication"],
+                "summary": "Login user",
+                "requestBody": {"content": {"application/json": {"schema": {"type": "object"}}}},
+                "responses": {"200": {"description": "OK"}}
+            }
+        },
+        "/api/places": {
+            "get": {
+                "tags": ["Places"],
+                "summary": "List places",
+                "responses": {"200": {"description": "OK"}}
+            }
+        },
+        "/api/categories": {
+            "get": {
+                "tags": ["Categories"],
+                "summary": "List categories",
+                "responses": {"200": {"description": "OK"}}
+            }
+        },
+        "/api/regions": {
+            "get": {
+                "tags": ["Regions"],
+                "summary": "List regions",
+                "responses": {"200": {"description": "OK"}}
+            }
+        }
+    }
+}
